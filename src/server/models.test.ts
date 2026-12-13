@@ -154,10 +154,11 @@ describe("discoverK8sModels", () => {
 });
 
 describe("STATIC_MODELS", () => {
-  it("lists the OpenAI lineup Codex presents (GPT-6.1 Sol through GPT-5.5)", async () => {
+  it("lists the OpenAI lineup Codex presents (GPT-6.3 Astra through GPT-5.5)", async () => {
     const { STATIC_MODELS } = await import("./models.js");
     const ids = STATIC_MODELS.map((m) => m.id);
     for (const id of [
+      "openai/gpt-6.3-astra",
       "openai/gpt-6.2-sol",
       "openai/gpt-6.2-astra",
       "openai/gpt-6.1-sol",
