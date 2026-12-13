@@ -25,15 +25,22 @@ export const OPENAI_PRICING_USD_PER_MTOK: Record<
   // Not modelled: the long-context surcharge (requests above 272K input
   // tokens bill 2x input/cached and 1.5x output for the whole request), so
   // this fallback under-estimates runs that cross that line.
+  // Standard-speed rates from developers.openai.com/api/docs/pricing, checked 2026-12-13 against the
+  // full flagship table (GPT-6.3 Astra, 6.2 Astra/Sol, 6.1 Sol/Terra, 6 Astra/Sol/Luna, 5.6, 5.5, 5.4).
+  // `*-pro` rows are omitted: the page lists no cached-input rate for them.
+  "openai/gpt-6.3-astra": { input: 8.0, cachedInput: 0.4, output: 40.0 },
+  "openai/gpt-6.2-astra": { input: 8.0, cachedInput: 0.4, output: 40.0 },
+  "openai/gpt-6.2-sol": { input: 2.0, cachedInput: 0.1, output: 10.0 },
+  "openai/gpt-6.1-terra": { input: 1.0, cachedInput: 0.05, output: 5.0 },
   "openai/gpt-6-astra": { input: 10.0, cachedInput: 1.0, output: 50.0 },
   "openai/gpt-6.1-sol": { input: 2.0, cachedInput: 0.1, output: 10.0 },
   "openai/gpt-6-sol": { input: 2.0, cachedInput: 0.2, output: 10.0 },
   "openai/gpt-6-luna": { input: 0.1, cachedInput: 0.01, output: 0.5 },
   "openai/gpt-5.6-sol": { input: 5.0, cachedInput: 0.5, output: 30.0 },
-  "openai/gpt-5.6-terra": { input: 2.5, cachedInput: 0.25, output: 15.0 },
-  "openai/gpt-5.6-luna": { input: 1.0, cachedInput: 0.1, output: 6.0 },
-  "openai/gpt-5.5": { input: 3.0, cachedInput: 0.3, output: 12.0 },
-  "openai/gpt-5.4": { input: 2.5, cachedInput: 0.25, output: 10.0 },
+  "openai/gpt-5.6-terra": { input: 2.0, cachedInput: 0.2, output: 12.0 },
+  "openai/gpt-5.6-luna": { input: 0.2, cachedInput: 0.02, output: 1.2 },
+  "openai/gpt-5.5": { input: 5.0, cachedInput: 0.5, output: 30.0 },
+  "openai/gpt-5.4": { input: 2.5, cachedInput: 0.25, output: 15.0 },
   "openai/gpt-5.4-mini": { input: 0.5, cachedInput: 0.05, output: 2.0 },
   "openai/gpt-5.2-codex": { input: 1.5, cachedInput: 0.15, output: 6.0 },
 };
